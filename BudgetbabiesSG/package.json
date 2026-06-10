@@ -1,0 +1,14 @@
+{
+  "name": "budgetbabies-sg",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BudgetBabies SG — Vercel-hosted family-activities site backed by Supabase + Google Places.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "seed": "node scripts/seed.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0"
+  }
+}

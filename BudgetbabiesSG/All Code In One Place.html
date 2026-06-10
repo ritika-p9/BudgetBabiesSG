@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All Your Code — BudgetBabies SG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14162b; --ink2:#2b2e47; --muted:#5b5f7a; --dim:#9a9eb8;
+  --primary:#2f43d6; --primary-2:#6a3fd9; --grad:linear-gradient(118deg,#2f43d6,#6a3fd9);
+  --tint:#f5f6fc; --tint2:#eef0fb; --border:#e2e5f2;
+  --green:#1f9d57; --green-bg:#e7f6ee;
+  --amber:#b8740a; --amber-bg:#fff6e6; --amber-bd:#ffe2b0;
+  --code-bg:#1a1d2e; --code-ink:#e7e9f5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Schibsted Grotesk',sans-serif;color:var(--ink);background:#e9ebf5;-webkit-font-smoothing:antialiased;letter-spacing:-0.011em;line-height:1.5}
+.wrap{max-width:880px;margin:0 auto;padding:34px 24px 70px}
+
+.head{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.mark{width:44px;height:44px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 16px rgba(47,67,214,.3)}
+.mark svg{width:25px;height:25px;stroke:#fff;fill:none;stroke-width:2.2}
+.head h1{font-size:1.7rem;font-weight:800;letter-spacing:-0.035em;line-height:1.05}
+.head p{font-size:13.5px;color:var(--muted);margin-top:2px;font-weight:500}
+
+.intro{background:#fff;border-radius:14px;padding:18px 20px;margin-bottom:14px;font-size:14px;color:var(--ink2);font-weight:500;box-shadow:0 1px 2px rgba(20,22,43,.04),0 10px 30px rgba(36,46,120,.06)}
+.intro b{color:var(--primary)}
+.intro .big{font-size:15px;font-weight:800;color:var(--ink);display:block;margin-bottom:7px}
+
+.dl{display:flex;align-items:center;gap:10px;background:var(--green-bg);border:1.5px solid #bfe6cf;border-radius:13px;padding:14px 16px;margin-bottom:26px;font-size:13.5px;font-weight:600;color:#176c3d}
+.dl svg{width:20px;height:20px;stroke:var(--green);fill:none;stroke-width:2.2;flex-shrink:0}
+
+/* card */
+.card{background:#fff;border-radius:16px;overflow:hidden;margin-bottom:18px;box-shadow:0 1px 2px rgba(20,22,43,.04),0 10px 30px rgba(36,46,120,.06);border:1px solid var(--border)}
+.card.hero{border:2px solid var(--primary);box-shadow:0 14px 44px rgba(47,67,214,.18)}
+.chead{display:flex;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid var(--border)}
+.card.hero .chead{background:var(--tint2)}
+.fileicon{width:34px;height:34px;border-radius:9px;background:var(--tint2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.card.hero .fileicon{background:var(--grad)}
+.fileicon svg{width:18px;height:18px;stroke:var(--primary);fill:none;stroke-width:2}
+.card.hero .fileicon svg{stroke:#fff}
+.cmeta{flex:1;min-width:0}
+.fname{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;color:var(--ink)}
+.fwhere{font-size:12.5px;color:var(--muted);margin-top:2px;font-weight:500}
+.card.hero .fwhere{color:var(--primary);font-weight:700}
+.copybtn{background:var(--grad);color:#fff;border:none;font-family:inherit;font-size:13px;font-weight:700;padding:9px 16px;border-radius:18px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;gap:6px;transition:transform .15s;box-shadow:0 5px 14px rgba(47,67,214,.26)}
+.copybtn:hover{transform:translateY(-1px)}
+.copybtn.done{background:var(--green)}
+.copybtn svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.4}
+
+.heroflag{display:inline-flex;align-items:center;gap:6px;background:var(--grad);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:20px;margin:13px 18px 0}
+
+pre{margin:0;max-height:340px;overflow:auto;background:var(--code-bg);color:var(--code-ink);font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;padding:16px 18px;white-space:pre;tab-size:2}
+pre::-webkit-scrollbar{height:9px;width:9px}
+pre::-webkit-scrollbar-thumb{background:#3a3f57;border-radius:5px}
+.hint{font-size:12px;color:var(--dim);padding:9px 18px;background:#fafbff;border-top:1px solid var(--border);font-weight:500}
+
+.sec{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:30px 4px 14px}
+
+.amber{background:var(--amber-bg);border:1.5px solid var(--amber-bd);border-radius:14px;padding:16px 18px;margin:26px 0 0;font-size:13.5px;color:#8a5708;font-weight:500}
+.amber b{color:var(--amber)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;padding:11px 20px;border-radius:24px;opacity:0;transition:all .25s;pointer-events:none;z-index:100;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <span class="mark"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2h-3M9 3v4h6V3M9 13l2 2 4-4"/></svg></span>
+    <div>
+      <h1>All Your Code, One Page</h1>
+      <p>BudgetBabies SG · tap “Copy”, then paste where it says</p>
+    </div>
+  </div>
+
+  <div class="intro">
+    <span class="big">📋 How this works</span>
+    Every box below has a <b>Copy</b> button. Tap it, then paste where the box says.
+    <b>You only paste ONE by hand</b> — the first one (the blue box), into Supabase.
+    All the others are <b>already inside your project folder</b> — they're shown here just so you can see and check them.
+  </div>
+
+  <div class="dl">
+    <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+    <span>I've also put a <b>“Download Project”</b> card in our chat — that's the whole folder to upload to Vercel in Step 3.</span>
+  </div>
+
+  <div class="sec">★ The one you paste by hand</div>
+  <div id="hero"></div>
+
+  <div class="sec">Already in your folder — here to view / double-check</div>
+  <div id="rest"></div>
+
+  <div class="amber">
+    🧸 <b>Don't feel you must read these.</b> The grey boxes are already done for you inside the folder. The only must-do copy is the blue Supabase box at the top. Everything else just needs the folder uploaded to Vercel (Step 3 of your checklist).
+  </div>
+
+</div>
+
+<div class="toast" id="toast">Copied! ✓</div>
+
+<!-- ===================== RAW FILE CONTENTS ===================== -->
+<script type="text/plain" data-file="db/schema.sql" data-where="PASTE into Supabase → SQL Editor → New query → Run" data-hint="This builds the empty drawers that hold your data." data-hero="1">-- ============================================================================
+-- BudgetBabies SG — Supabase schema
+-- Run this once in your Supabase project (SQL Editor → paste → Run).
+-- ----------------------------------------------------------------------------
+-- One table. It holds THREE layers per venue:
+--   1. curated  (jsonb)      — your editorial data (age, budget, tips, tags…)
+--   2. google_* columns      — auto-filled from Google Places (photo, rating,
+--                              coordinates, accessibility, stroller/baby guesses)
+--   3. manual_* columns      — optional human overrides that always win
+-- The /api/activities function merges these into the shape the website expects.
+-- ============================================================================
+
+create table if not exists public.activities (
+  id                 text primary key,         -- slug, e.g. "singapore-botanic-gardens"
+  curated            jsonb not null,           -- your editorial record (see db/curated-activities.json)
+  google_query       text,                     -- text used to resolve the venue on Google
+
+  -- ---- Google Places enrichment (filled by /api/enrich) ----
+  place_id           text,
+  lat                double precision,
+  lng                double precision,
+  google_rating      numeric(2,1),             -- 0.0–5.0
+  google_rating_count integer,
+  google_url         text,                     -- maps.google link
+  photo              text,                     -- resolved googleusercontent URL (no API key in it)
+  photo_attribution  text,                     -- REQUIRED to display near the photo
+  wheelchair         boolean,                  -- accessibleEntrance (good stroller proxy)
+
+  -- ---- auto-derived from reviews + accessibility (heuristic) ----
+  stroller_auto      boolean,
+  stroller_evidence  text,                     -- the keyword/snippet that triggered it
+  baby_auto          boolean,
+  baby_evidence      text,
+
+  -- ---- human overrides (optional; always take priority) ----
+  manual_stroller    boolean,
+  manual_baby        boolean,
+
+  enriched_at        timestamptz,
+  updated_at         timestamptz not null default now()
+);
+
+create index if not exists activities_place_id_idx on public.activities (place_id);
+
+-- ---------------------------------------------------------------------------
+-- Row Level Security: public can READ, only the service role can WRITE.
+-- The website reads with the anon key; /api/enrich & seed use the service role.
+-- ---------------------------------------------------------------------------
+alter table public.activities enable row level security;
+
+drop policy if exists "public read" on public.activities;
+create policy "public read"
+  on public.activities for select
+  to anon
+  using (true);
+
+-- (writes use the service_role key, which bypasses RLS — no insert/update policy
+--  for anon is intentional, so the public can never modify data.)
+</script>
+
+<script type="text/plain" data-file=".env.example" data-where="The 5 setting NAMES you add in Vercel → Settings → Environment Variables" data-hint="Paste each name, then its value from your notebook.">#  Copy these 5 names into Vercel → Settings → Environment Variables.
+#  Put the matching value (from your notebook) next to each. Never share them.
+
+GOOGLE_MAPS_API_KEY=
+SUPABASE_URL=
+SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+ENRICH_SECRET=
+</script>
+
+<script type="text/plain" data-file="package.json" data-where="Already in your folder (project root)" data-hint="Tells the project which helper to install.">{
+  "name": "budgetbabies-sg",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BudgetBabies SG — Vercel-hosted family-activities site backed by Supabase + Google Places.",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "seed": "node scripts/seed.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0"
+  }
+}
+</script>
+
+<script type="text/plain" data-file="vercel.json" data-where="Already in your folder (project root)" data-hint="Sets the weekly auto-refresh and tidy web addresses.">{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    { "path": "/api/enrich", "schedule": "0 3 * * 1" }
+  ],
+  "functions": {
+    "api/*.mjs": { "maxDuration": 60 }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/BudgetBabies SG.html" },
+    { "source": "/explore", "destination": "/BudgetBabies SG - Explore.html" }
+  ]
+}
+</script>
+
+<script type="text/plain" data-file="lib/supabase.mjs" data-where="Already in your folder" data-hint="Connects the site to your Supabase box.">// lib/supabase.mjs — Supabase clients.
+// Two clients: a read-only anon client (safe for serving the public site)
+// and a service-role client (server-only; bypasses RLS for writes).
+import { createClient } from '@supabase/supabase-js';
+
+const url = process.env.SUPABASE_URL;
+
+export function anonClient() {
+  return createClient(url, process.env.SUPABASE_ANON_KEY, {
+    auth: { persistSession: false }
+  });
+}
+
+export function serviceClient() {
+  return createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY, {
+    auth: { persistSession: false }
+  });
+}
+</script>
+
+<script type="text/plain" data-file="lib/places.mjs" data-where="Already in your folder" data-hint="Talks to Google: fetches photos, ratings, and guesses stroller-friendliness from reviews.">// ============================================================================
+// lib/places.mjs — Google Places API (New) client + parenting inference.
+// ----------------------------------------------------------------------------
+// We use the NEW Places API (places.googleapis.com/v1). It needs the
+// "Places API (New)" enabled on your key in Google Cloud.
+//
+// COST DESIGN: enrichment runs RARELY (weekly cron or manual), not per page
+// view. Each venue costs ~1 Text Search + 1 Place Details call. ~46 venues ×
+// weekly ≈ ~370 calls/month — comfortably inside Google's free monthly credit.
+// The website itself never calls Google (it reads Supabase), so traffic is free.
+// ============================================================================
+
+const BASE = 'https://places.googleapis.com/v1';
+
+// Resolve a venue name → place_id via Text Search (New).
+async function findPlaceId(query, key) {
+  const r = await fetch(`${BASE}/places:searchText`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Goog-Api-Key': key,
+      'X-Goog-FieldMask': 'places.id'
+    },
+    body: JSON.stringify({ textQuery: query, regionCode: 'SG', languageCode: 'en' })
+  });
+  if (!r.ok) throw new Error(`searchText ${r.status}: ${await r.text()}`);
+  const j = await r.json();
+  return j.places && j.places[0] && j.places[0].id;
+}
+
+// Pull the fields we care about for a place.
+async function placeDetails(placeId, key) {
+  const fields = [
+    'id', 'displayName', 'location', 'rating', 'userRatingCount',
+    'googleMapsUri', 'photos', 'accessibilityOptions', 'reviews',
+    'formattedAddress'
+  ].join(',');
+  const r = await fetch(`${BASE}/places/${placeId}`, {
+    headers: { 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': fields }
+  });
+  if (!r.ok) throw new Error(`details ${r.status}: ${await r.text()}`);
+  return r.json();
+}
+
+// Resolve a photo resource → a stable googleusercontent URL (NO api key in it),
+// so we can store it and serve it for free without exposing the key.
+// skipHttpRedirect=true makes Google return JSON { photoUri } instead of a redirect.
+async function resolvePhotoUrl(photoName, key, maxWidth = 900) {
+  const r = await fetch(
+    `${BASE}/${photoName}/media?maxWidthPx=${maxWidth}&skipHttpRedirect=true&key=${key}`
+  );
+  if (!r.ok) return null;
+  const j = await r.json();
+  return j.photoUri || null;
+}
+
+// ---------------------------------------------------------------------------
+// HEURISTIC: infer stroller-friendliness from accessibility flags + reviews.
+// This is a BEST-EFFORT GUESS, not ground truth — Google has no "stroller"
+// field. Results are stored as stroller_auto and can be overridden by a human
+// via manual_stroller. Evidence (the matched phrase) is kept for transparency.
+// ---------------------------------------------------------------------------
+const STROLLER_POS = [
+  'stroller', 'strollers', 'pram', 'prams', 'buggy', 'ramp', 'ramps',
+  'elevator', 'lift', 'escalator', 'wheelchair', 'flat path', 'paved',
+  'easy to walk', 'family friendly', 'family-friendly', 'kid friendly',
+  'kid-friendly', 'child friendly', 'pushchair'
+];
+const STROLLER_NEG = [
+  'no lift', 'no elevator', 'stairs only', 'lots of stairs', 'many stairs',
+  'not stroller', 'no stroller', 'steep', 'not accessible', 'hard to access',
+  'difficult with a stroller', 'narrow'
+];
+const BABY_POS = [
+  'nursing room', 'nursing area', 'diaper', 'diaper change', 'baby change',
+  'changing room', 'changing table', 'feeding room', 'baby care', 'family room'
+];
+
+function scanReviews(reviews) {
+  return (reviews || [])
+    .map(rv => (rv.text && rv.text.text) || rv.originalText && rv.originalText.text || '')
+    .join('  ')
+    .toLowerCase();
+}
+
+function inferStroller(accessibility, reviews) {
+  const text = scanReviews(reviews);
+  let score = 0, evidence = null;
+  if (accessibility && accessibility.wheelchairAccessibleEntrance) { score += 2; evidence = 'wheelchair-accessible entrance'; }
+  if (accessibility && accessibility.wheelchairAccessibleParking)  { score += 1; }
+  for (const k of STROLLER_POS) if (text.includes(k)) { score += 1; if (!evidence) evidence = `review mentions “${k}”`; }
+  for (const k of STROLLER_NEG) if (text.includes(k)) { score -= 2; evidence = `review warns “${k}”`; }
+  return { ok: score >= 1, score, evidence };
+}
+
+function inferBaby(reviews) {
+  const text = scanReviews(reviews);
+  for (const k of BABY_POS) if (text.includes(k)) return { ok: true, evidence: `review mentions “${k}”` };
+  return { ok: null, evidence: null }; // null = unknown; falls back to curated value
+}
+
+// ---------------------------------------------------------------------------
+// Enrich one curated record. Returns the columns to upsert into Supabase.
+// ---------------------------------------------------------------------------
+export async function enrichFromGoogle(curated, googleQuery, key) {
+  const out = { enriched_at: new Date().toISOString() };
+  try {
+    const placeId = await findPlaceId(googleQuery || `${curated.name}, Singapore`, key);
+    if (!placeId) return out;
+    out.place_id = placeId;
+
+    const d = await placeDetails(placeId, key);
+    out.lat = d.location && d.location.latitude;
+    out.lng = d.location && d.location.longitude;
+    out.google_rating = d.rating ?? null;
+    out.google_rating_count = d.userRatingCount ?? 0;
+    out.google_url = d.googleMapsUri || null;
+    out.wheelchair = d.accessibilityOptions ? !!d.accessibilityOptions.wheelchairAccessibleEntrance : null;
+
+    const photo = d.photos && d.photos[0];
+    if (photo) {
+      out.photo = await resolvePhotoUrl(photo.name, key);
+      out.photo_attribution = (photo.authorAttributions && photo.authorAttributions[0])
+        ? photo.authorAttributions[0].displayName : null;
+    }
+
+    const stroller = inferStroller(d.accessibilityOptions, d.reviews);
+    out.stroller_auto = stroller.ok;
+    out.stroller_evidence = stroller.evidence;
+
+    const baby = inferBaby(d.reviews);
+    out.baby_auto = baby.ok;
+    out.baby_evidence = baby.evidence;
+  } catch (e) {
+    out._error = e.message;
+  }
+  return out;
+}
+</script>
+
+<script type="text/plain" data-file="api/activities.mjs" data-where="Already in your folder" data-hint="The address visitors’ browsers read to get the venue list (from Supabase).">// ============================================================================
+// GET /api/activities  (Vercel serverless function)
+// Reads venues from Supabase and merges the three layers (curated + Google +
+// manual overrides) into the exact JSON shape the website expects.
+// ============================================================================
+import { anonClient } from '../lib/supabase.mjs';
+
+export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate=86400');
+  try {
+    const supabase = anonClient();
+    const { data, error } = await supabase.from('activities').select('*');
+    if (error) throw error;
+
+    const activities = (data || []).map(row => {
+      const a = { ...row.curated };
+      delete a.googleQuery;
+      const fallbackPhoto = a.fallbackPhoto;
+      delete a.fallbackPhoto;
+
+      const strollerOk = row.manual_stroller ?? row.stroller_auto ?? a.strollerOk;
+      const babyFacOk  = row.manual_baby     ?? row.baby_auto     ?? a.babyFacOk;
+
+      return {
+        ...a,
+        placeId: row.place_id || null,
+        lat: row.lat ?? null,
+        lng: row.lng ?? null,
+        googleRating: row.google_rating ?? null,
+        googleRatingCount: row.google_rating_count ?? 0,
+        googleUrl: row.google_url || null,
+        photo: row.photo || fallbackPhoto || a.image,
+        photoAttribution: row.photo_attribution || null,
+        wheelchair: row.wheelchair ?? null,
+        strollerOk,
+        strollerSource: row.manual_stroller != null ? 'manual'
+          : row.stroller_auto != null ? 'google' : 'curated',
+        strollerEvidence: row.stroller_evidence || null,
+        babyFacOk,
+        enrichedAt: row.enriched_at || null
+      };
+    });
+
+    activities.sort((x, y) => (x.costMin - y.costMin) || (y.babyScore - x.babyScore));
+    res.status(200).json({ activities, count: activities.length, generatedAt: new Date().toISOString() });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+}
+</script>
+
+<script type="text/plain" data-file="api/enrich.mjs" data-where="Already in your folder" data-hint="The “go fetch” button. Pulls Google data into Supabase; runs weekly on its own.">// ============================================================================
+// /api/enrich  (Vercel serverless function + weekly cron)
+// Pulls fresh Google Places data for every venue and upserts it into Supabase.
+// Run manually:  GET /api/enrich?secret=YOUR_ENRICH_SECRET
+// PROTECTED so the public can't run up your Google bill.
+// ============================================================================
+import { serviceClient } from '../lib/supabase.mjs';
+import { enrichFromGoogle } from '../lib/places.mjs';
+
+export default async function handler(req, res) {
+  const isCron = req.headers['x-vercel-cron'] != null;
+  const secretOk = req.query && req.query.secret && req.query.secret === process.env.ENRICH_SECRET;
+  if (!isCron && !secretOk) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+
+  const key = process.env.GOOGLE_MAPS_API_KEY;
+  if (!key) return res.status(500).json({ error: 'GOOGLE_MAPS_API_KEY not set' });
+
+  try {
+    const supabase = serviceClient();
+    const { data: rows, error } = await supabase
+      .from('activities')
+      .select('id, curated, google_query');
+    if (error) throw error;
+
+    const results = { ok: 0, failed: 0, details: [] };
+    for (const row of rows) {
+      const enrich = await enrichFromGoogle(row.curated, row.google_query, key);
+      const { _error, ...cols } = enrich;
+      const { error: upErr } = await supabase
+        .from('activities')
+        .update({ ...cols, updated_at: new Date().toISOString() })
+        .eq('id', row.id);
+
+      if (_error || upErr) {
+        results.failed++;
+        results.details.push({ id: row.id, error: _error || upErr.message });
+      } else {
+        results.ok++;
+        results.details.push({ id: row.id, placeId: cols.place_id || null, photo: !!cols.photo, stroller: cols.stroller_auto ?? null });
+      }
+    }
+    res.status(200).json({ enriched: results.ok, failed: results.failed, total: rows.length, results: results.details });
+  } catch (e) {
+    res.status(500).json({ error: e.message });
+  }
+}
+</script>
+
+<script type="text/plain" data-file="scripts/seed.mjs" data-where="Already in your folder" data-hint="Pours your 46 playgrounds into Supabase (Step 4: npm run seed).">// ============================================================================
+// scripts/seed.mjs — load your curated venues into Supabase (run once).
+//   node scripts/seed.mjs
+// ============================================================================
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { createClient } from '@supabase/supabase-js';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+
+const supabase = createClient(
+  process.env.SUPABASE_URL,
+  process.env.SUPABASE_SERVICE_ROLE_KEY,
+  { auth: { persistSession: false } }
+);
+
+const curated = JSON.parse(
+  await readFile(join(__dirname, '..', 'db', 'curated-activities.json'), 'utf8')
+);
+
+const rows = curated.map(c => ({
+  id: c.id,
+  google_query: c.googleQuery || `${c.name}, Singapore`,
+  curated: c,
+  updated_at: new Date().toISOString()
+}));
+
+const { error } = await supabase
+  .from('activities')
+  .upsert(rows, { onConflict: 'id', ignoreDuplicates: false });
+
+if (error) { console.error('Seed failed:', error.message); process.exit(1); }
+console.log(`Seeded ${rows.length} venues into Supabase.`);
+</script>
+
+<script>
+(function(){
+  const COPY_IC = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>';
+  const DONE_IC = '<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>';
+  const FILE_IC = '<svg viewBox="0 0 24 24"><path d="M14 3v5h5M7 3h8l5 5v11a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z"/></svg>';
+  const toast = document.getElementById('toast');
+  let toastT;
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(()=>toast.classList.remove('show'), 1600);
+  }
+
+  function makeCard(node){
+    const file = node.dataset.file;
+    const where = node.dataset.where;
+    const hint = node.dataset.hint || '';
+    const hero = node.dataset.hero === '1';
+    const code = node.textContent.replace(/^\n/, '').replace(/\s+$/, '') + '\n';
+
+    const card = document.createElement('div');
+    card.className = 'card' + (hero ? ' hero' : '');
+
+    const head = document.createElement('div');
+    head.className = 'chead';
+    head.innerHTML =
+      '<span class="fileicon">'+FILE_IC+'</span>' +
+      '<div class="cmeta"><div class="fname">'+file+'</div><div class="fwhere">'+where+'</div></div>';
+
+    const btn = document.createElement('button');
+    btn.className = 'copybtn';
+    btn.innerHTML = COPY_IC + '<span>Copy</span>';
+    btn.addEventListener('click', async ()=>{
+      try { await navigator.clipboard.writeText(code); }
+      catch(e){
+        const ta=document.createElement('textarea'); ta.value=code; document.body.appendChild(ta);
+        ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      btn.classList.add('done'); btn.innerHTML = DONE_IC + '<span>Copied!</span>';
+      showToast('Copied '+file+' ✓');
+      setTimeout(()=>{ btn.classList.remove('done'); btn.innerHTML = COPY_IC + '<span>Copy</span>'; }, 1800);
+    });
+    head.appendChild(btn);
+    card.appendChild(head);
+
+    if(hero){
+      const flag = document.createElement('div');
+      flag.className = 'heroflag';
+      flag.textContent = '👉 Paste this one into Supabase';
+      card.appendChild(flag);
+    }
+
+    const pre = document.createElement('pre');
+    pre.textContent = code;
+    card.appendChild(pre);
+
+    if(hint){
+      const h = document.createElement('div');
+      h.className = 'hint';
+      h.textContent = '💡 ' + hint;
+      card.appendChild(h);
+    }
+    return card;
+  }
+
+  const blocks = [...document.querySelectorAll('script[type="text/plain"][data-file]')];
+  const heroWrap = document.getElementById('hero');
+  const restWrap = document.getElementById('rest');
+  blocks.forEach(b=>{
+    const card = makeCard(b);
+    (b.dataset.hero === '1' ? heroWrap : restWrap).appendChild(card);
+  });
+})();
+</script>
+</body>
+</html>

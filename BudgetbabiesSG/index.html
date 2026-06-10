@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BudgetBabies SG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:        #ffffff;
+  --tint:      #f5f6fc;
+  --tint2:     #eef0fb;
+  --card:      #ffffff;
+  --border:    #e8eaf4;
+  --border2:   #eef0f7;
+
+  --primary:   #2f43d6;
+  --primary-h: #3a4ee6;
+  --primary-2: #6a3fd9;
+  --grad:      linear-gradient(118deg,#2f43d6 0%,#6a3fd9 100%);
+
+  --ink:       #14162b;
+  --ink2:      #2b2e47;
+  --muted:     #6b6f8a;
+  --dim:       #9a9eb8;
+  --faint:     #c7cbe0;
+
+  --green:     #1f9d57;
+  --green-l:   #e7f6ee;
+  --blue-l:    #eaedfb;
+  --purple-l:  #f0ebfb;
+  --teal:      #1796a6;
+  --teal-l:    #e5f5f7;
+
+  --r:         18px;
+  --rsm:       12px;
+  --shadow:    0 1px 2px rgba(20,22,43,.04), 0 12px 40px rgba(36,46,120,.07);
+  --shadow-sm: 0 1px 2px rgba(20,22,43,.04), 0 6px 20px rgba(36,46,120,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'Schibsted Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;
+  letter-spacing:-0.011em;
+}
+.ctr{max-width:1120px;margin:0 auto;padding:0 28px;width:100%}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+
+/* ---------- NAV ---------- */
+nav{
+  position:sticky;top:0;z-index:100;height:68px;
+  display:flex;align-items:center;
+  background:rgba(255,255,255,.82);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+nav .ctr{display:flex;align-items:center;justify-content:space-between}
+.nlogo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-0.03em;color:var(--ink)}
+.nmark{width:26px;height:26px;border-radius:8px;background:var(--grad);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(47,67,214,.3)}
+.nmark svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.2}
+.nlinks{display:flex;gap:34px;position:absolute;left:50%;transform:translateX(-50%)}
+.nlinks a{font-size:14px;color:var(--muted);font-weight:500;transition:color .18s;position:relative;padding:4px 0;white-space:nowrap}
+.nlinks a:hover{color:var(--ink)}
+.nlinks a.act{color:var(--primary);font-weight:600}
+.nlinks a.act::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--primary)}
+.ncta{background:var(--grad);color:#fff;font-size:13.5px;font-weight:600;padding:9px 18px;border-radius:22px;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 18px rgba(47,67,214,.28)}
+.ncta:hover{transform:translateY(-1px);box-shadow:0 9px 24px rgba(47,67,214,.36)}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;text-align:center;
+  padding:84px 28px 72px;
+  background:
+    radial-gradient(900px 460px at 50% -120px,var(--tint2),transparent 70%),
+    linear-gradient(180deg,#f6f7fd 0%,#fbfbfe 60%,#ffffff 100%);
+  border-bottom:1px solid var(--border2);
+  overflow:hidden;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--primary);background:#fff;border:1px solid var(--border);
+  padding:7px 15px;border-radius:30px;box-shadow:var(--shadow-sm);white-space:nowrap;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--primary)}
+h1{
+  font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800;line-height:1.02;
+  letter-spacing:-0.045em;color:var(--primary);
+  max-width:880px;margin:26px auto 0;
+}
+.hl-strike{
+  position:relative;color:var(--dim);font-weight:700;
+  -webkit-text-fill-color:var(--dim);margin-right:.12em;white-space:nowrap;
+}
+.hl-strike::after{
+  content:'';position:absolute;left:-.04em;right:-.04em;top:54%;
+  height:.09em;border-radius:.06em;background:var(--primary-2);
+  transform:rotate(-7deg);transform-origin:center;
+}
+.hl-on{
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+.hero-p{font-size:1.06rem;color:var(--muted);max-width:480px;margin:22px auto 0;line-height:1.6;font-weight:400}
+.hero-btns{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.btn-pri{
+  background:var(--grad);color:#fff;font-size:14.5px;font-weight:600;
+  padding:13px 26px;border-radius:28px;border:none;cursor:pointer;
+  display:inline-flex;align-items:center;gap:9px;
+  box-shadow:0 8px 22px rgba(47,67,214,.32);transition:transform .2s,box-shadow .2s;
+}
+.btn-pri:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(47,67,214,.4)}
+.btn-pri svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.4}
+.btn-sec{
+  background:#fff;color:var(--ink2);font-size:14.5px;font-weight:600;
+  padding:13px 26px;border-radius:28px;border:1px solid var(--border);cursor:pointer;
+  box-shadow:var(--shadow-sm);transition:border-color .2s,transform .2s;
+}
+.btn-sec:hover{border-color:var(--faint);transform:translateY(-1px)}
+.hero-note{font-size:12.5px;color:var(--dim);margin-top:20px;font-weight:500}
+
+/* ---------- CAROUSEL ---------- */
+.rail-wrap{padding:38px 0 30px;background:#fff}
+.rail{
+  display:flex;gap:16px;overflow-x:auto;padding:6px 28px 14px;
+  scroll-snap-type:x mandatory;scrollbar-width:none;
+  max-width:1176px;margin:0 auto;
+}
+.rail::-webkit-scrollbar{display:none}
+.icard{
+  flex:0 0 248px;scroll-snap-align:start;
+  border-radius:var(--r);overflow:hidden;cursor:pointer;
+  transition:transform .25s;position:relative;
+}
+.icard:hover{transform:translateY(-4px)}
+.icard image-slot{width:100%;height:170px;display:block}
+.icard-body{padding:14px 4px 4px}
+.icard-tag{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--primary);margin-bottom:5px}
+.icard-name{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-0.02em}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:8px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--faint);display:block;transition:all .2s}
+.dots i.on{background:var(--primary);width:20px;border-radius:4px}
+
+/* ---------- SECTION SHELL ---------- */
+section{padding:90px 0}
+.ey{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.ey.c{text-align:center}
+.sh{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:800;line-height:1.08;letter-spacing:-0.04em;color:var(--ink)}
+.sp{font-size:1rem;color:var(--muted);line-height:1.6;font-weight:400}
+
+/* ---------- STOP OVERSPENDING ---------- */
+.split{display:grid;grid-template-columns:1fr 0.92fr;gap:60px;align-items:center}
+.split .sh{max-width:340px;margin-bottom:18px}
+.split .sp{max-width:420px;margin-bottom:26px}
+.feat{display:flex;align-items:center;gap:13px;padding:15px 18px;background:var(--tint);border:1px solid var(--border2);border-radius:14px;margin-bottom:11px}
+.feat-ic{width:34px;height:34px;border-radius:9px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:var(--shadow-sm)}
+.feat-ic svg{width:17px;height:17px;stroke:var(--primary);fill:none;stroke-width:2.2}
+.feat span{font-size:14.5px;font-weight:600;color:var(--ink2)}
+
+/* phone */
+.phone-stage{display:flex;justify-content:center}
+.phone{
+  width:300px;background:#fff;border:1px solid var(--border);border-radius:34px;
+  padding:18px 16px;box-shadow:0 30px 70px rgba(36,46,120,.16);position:relative;
+}
+.phone::before{content:'';position:absolute;top:13px;left:50%;transform:translateX(-50%);width:46px;height:5px;border-radius:3px;background:#e4e6f1}
+.pchips{display:flex;gap:7px;margin:16px 0 14px;flex-wrap:wrap}
+.pchip{font-size:11px;font-weight:600;padding:6px 13px;border-radius:18px;border:1px solid var(--border);color:var(--muted);background:#fff}
+.pchip.on{background:var(--grad);color:#fff;border-color:transparent}
+.pcard{border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:11px;box-shadow:var(--shadow-sm)}
+.pcard image-slot{width:100%;height:104px;display:block}
+.pcard-b{padding:11px 13px 13px}
+.pfree{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.08em;color:var(--green);background:var(--green-l);padding:3px 8px;border-radius:10px;margin-bottom:7px}
+.pname{font-size:13px;font-weight:600;color:var(--ink)}
+
+/* ---------- OPERATING PROCEDURE ---------- */
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:42px}
+.proc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:24px 22px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.proc:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.proc-num{position:absolute;top:16px;right:20px;font-size:30px;font-weight:800;color:var(--tint2);letter-spacing:-0.04em}
+.proc-ic{width:42px;height:42px;border-radius:12px;background:var(--blue-l);display:flex;align-items:center;justify-content:center;margin-bottom:24px}
+.proc-ic svg{width:20px;height:20px;stroke:var(--primary);fill:none;stroke-width:2}
+.proc h3{font-size:15.5px;font-weight:700;color:var(--ink);margin-bottom:7px;letter-spacing:-0.02em}
+.proc p{font-size:13px;color:var(--muted);line-height:1.55;font-weight:400}
+
+/* ---------- CURATION CLUSTERS ---------- */
+.clusters{background:var(--tint);border-top:1px solid var(--border2);border-bottom:1px solid var(--border2)}
+.cl-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cl-link{font-size:14px;font-weight:600;color:var(--primary);display:inline-flex;align-items:center;gap:6px}
+.cl-link svg{width:15px;height:15px;stroke:var(--primary);fill:none;stroke-width:2.2}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.cc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:22px;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s}
+.cc:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#dadcf0}
+.cc-ic{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.cc-ic svg{width:19px;height:19px;fill:none;stroke-width:2}
+.cc h3{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:11px;letter-spacing:-0.02em}
+.cc-tags{display:flex;gap:7px;align-items:center}
+.tag{font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:8px}
+.tag-n{background:var(--tint2);color:var(--muted)}
+.tag-g{background:var(--green-l);color:var(--green)}
+.tag-b{background:var(--blue-l);color:var(--primary)}
+.ic-blue{background:var(--blue-l)} .ic-blue svg{stroke:var(--primary)}
+.ic-purple{background:var(--purple-l)} .ic-purple svg{stroke:var(--primary-2)}
+.ic-green{background:var(--green-l)} .ic-green svg{stroke:var(--green)}
+.ic-teal{background:var(--teal-l)} .ic-teal svg{stroke:var(--teal)}
+
+/* ---------- PREMIUM VENUES ---------- */
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+.vcard{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.vcard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.vmedia{position:relative}
+.vmedia image-slot{width:100%;height:150px;display:block}
+.vfree{position:absolute;top:12px;left:12px;font-size:10px;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--grad);padding:5px 11px;border-radius:12px;box-shadow:0 4px 12px rgba(47,67,214,.3)}
+.vbody{padding:18px}
+.vtop{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.vname{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-0.02em}
+.vregion{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.vdesc{font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:16px;font-weight:400}
+.vbtn{width:100%;background:var(--tint);color:var(--ink2);border:1px solid var(--border);border-radius:12px;padding:11px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .2s,border-color .2s}
+.vbtn:hover{background:var(--blue-l);border-color:#d6daf3;color:var(--primary)}
+
+/* ---------- CTA ---------- */
+.cta-sec{padding:40px 0 100px}
+.cta{
+  background:#fff;border:1px solid var(--border);border-radius:30px;
+  text-align:center;padding:70px 28px;position:relative;overflow:hidden;
+  box-shadow:0 24px 70px rgba(36,46,120,.09);
+}
+.cta::before{content:'';position:absolute;inset:0;background:radial-gradient(600px 300px at 50% -40px,var(--tint2),transparent 70%);pointer-events:none}
+.cta-h{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:800;letter-spacing:-0.04em;line-height:1.08;color:var(--ink);max-width:560px;margin:0 auto;position:relative}
+.cta-btns{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap;position:relative}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--tint);border-top:1px solid var(--border2);padding:54px 0 30px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.fbrand .nlogo{margin-bottom:12px}
+.fbrand p{font-size:13px;color:var(--muted);line-height:1.6;max-width:230px}
+.fcol h4{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:14px}
+.fcol a{display:block;font-size:13.5px;color:var(--muted);margin-bottom:10px;transition:color .18s;font-weight:500}
+.fcol a:hover{color:var(--primary)}
+.fbot{border-top:1px solid var(--border);margin-top:40px;padding-top:22px;font-size:12.5px;color:var(--dim)}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:920px){
+  .nlinks{display:none}
+  .split{grid-template-columns:1fr;gap:40px}
+  .split .sh,.split .sp{max-width:none}
+  .proc-grid{grid-template-columns:1fr 1fr}
+  .cgrid,.vgrid{grid-template-columns:1fr 1fr}
+  .fgrid{grid-template-columns:1fr 1fr;gap:32px}
+}
+@media(max-width:560px){
+  section{padding:64px 0}
+  .proc-grid,.cgrid,.vgrid{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="ctr">
+    <a class="nlogo" href="#top">
+      <span class="nmark"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21v-1a7 7 0 0114 0v1"/></svg></span>
+      BudgetBabies SG
+    </a>
+    <div class="nlinks">
+      <a href="#top" class="act">Explore</a>
+      <a href="explore.html">Free Spots</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="ctr" style="display:flex;flex-direction:column;align-items:center">
+    <span class="eyebrow"><span class="dot"></span> Best Kids' Outings In SG</span>
+    <h1>Best day out for the kids?<br><span class="hl-strike">$88</span> <span class="hl-on">$0 also can!</span></h1>
+    <p class="hero-p">Find the shiokest free and cheap things to do with the kids in Singapore. No need spend also can — confirm plus chop.</p>
+    <div class="hero-btns">
+      <a class="btn-pri" href="explore.html">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        Explore near me
+      </a>
+      <a class="btn-sec" href="explore.html">Browse all</a>
+    </div>
+    <p class="hero-note">Free to use · No login needed</p>
+  </div>
+</header>
+
+<!-- CAROUSEL -->
+<div class="rail-wrap">
+  <div class="rail">
+    <div class="icard">
+      <image-slot id="rail-gardens" shape="rounded" radius="18" src="https://images.pexels.com/photos/30067527/pexels-photo-30067527.jpeg?auto=compress&cs=tinysrgb&w=800" placeholder="Gardens by the Bay"></image-slot>
+      <div class="icard-body"><div class="icard-tag">Water Play</div><div class="icard-name">Gardens by the Bay</div></div>
+    </div>
+    <div class="icard">
+      <image-slot id="rail-library" shape="rounded" radius="18" src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=700&q=70" placeholder="Library @ Harbourfront"></image-slot>
+      <div class="icard-body"><div class="icard-tag">Story Time</div><div class="icard-name">Library @ Harbourfront</div></div>
+    </div>
+    <div class="icard">
+      <image-slot id="rail-westgate" shape="rounded" radius="18" src="https://images.unsplash.com/photo-1597393353415-b3730f3719fe?auto=format&fit=crop&w=700&q=70" placeholder="Westgate Wonderland"></image-slot>
+      <div class="icard-body"><div class="icard-tag">Rooftop Fun</div><div class="icard-name">Westgate Wonderland</div></div>
+    </div>
+    <div class="icard">
+      <image-slot id="rail-punggol" shape="rounded" radius="18" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=700&q=70" placeholder="Punggol Waterway"></image-slot>
+      <div class="icard-body"><div class="icard-tag">Outdoor Exploring</div><div class="icard-name">Punggol Waterway</div></div>
+    </div>
+    <div class="icard">
+      <image-slot id="rail-eastcoast" shape="rounded" radius="18" src="https://images.pexels.com/photos/1158681/pexels-photo-1158681.jpeg?auto=compress&cs=tinysrgb&w=800" placeholder="East Coast Park"></image-slot>
+      <div class="icard-body"><div class="icard-tag">Beach Day</div><div class="icard-name">East Coast Park</div></div>
+    </div>
+  </div>
+  <div class="dots"><i class="on"></i><i></i><i></i></div>
+</div>
+
+<!-- STOP OVERSPENDING -->
+<section>
+  <div class="ctr">
+    <div class="split">
+      <div>
+        <h2 class="sh">Stop overspending on fun.</h2>
+        <p class="sp">Stop scrolling through expensive ticket sites. We've mapped every free library, public park, and air-conditioned mall playground in the city so you don't have to.</p>
+        <div class="feat">
+          <span class="feat-ic"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+          <span>Verified $0 entry spots</span>
+        </div>
+        <div class="feat">
+          <span class="feat-ic"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <span>Mapped by region and age groups</span>
+        </div>
+      </div>
+      <div class="phone-stage">
+        <div class="phone">
+          <div class="pchips">
+            <span class="pchip on">Central</span>
+            <span class="pchip">Outdoor</span>
+            <span class="pchip">Age 0–3</span>
+          </div>
+          <div class="pcard">
+            <image-slot id="ph-gardens" shape="rect" src="https://images.pexels.com/photos/5228009/pexels-photo-5228009.jpeg?auto=compress&cs=tinysrgb&w=800" placeholder="Children's Garden"></image-slot>
+            <div class="pcard-b"><span class="pfree">FREE ENTRY</span><div class="pname">Gardens by the Bay Children's Garden</div></div>
+          </div>
+          <div class="pcard">
+            <image-slot id="ph-library" shape="rect" src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=700&q=70" placeholder="Harbourfront library"></image-slot>
+            <div class="pcard-b"><span class="pfree">FREE ENTRY</span><div class="pname">Library @ Harbourfront</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPERATING PROCEDURE -->
+<section style="padding-top:20px">
+  <div class="ctr">
+    <div class="ey c">Operating Procedure</div>
+    <div class="proc-grid">
+      <div class="proc">
+        <span class="proc-num">01</span>
+        <span class="proc-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a7 7 0 0114 0v1"/></svg></span>
+        <h3>Set profile</h3>
+        <p>Define your kid's age and preferred region for precision results.</p>
+      </div>
+      <div class="proc">
+        <span class="proc-num">02</span>
+        <span class="proc-ic"><svg viewBox="0 0 24 24"><path d="M3 5h18M6 12h12M10 19h4"/></svg></span>
+        <h3>Filter &amp; discover</h3>
+        <p>Sort by mood, activity type, or nearby trail amenities.</p>
+      </div>
+      <div class="proc">
+        <span class="proc-num">03</span>
+        <span class="proc-ic"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>
+        <h3>Go &amp; enjoy</h3>
+        <p>Get instant directions and real-time crowd status reports.</p>
+      </div>
+      <div class="proc">
+        <span class="proc-num">04</span>
+        <span class="proc-ic"><svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></span>
+        <h3>Log the memory</h3>
+        <p>Save spots and build your personal weekend roadmap.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURATION CLUSTERS -->
+<section class="clusters" id="clusters">
+  <div class="ctr">
+    <div class="cl-head">
+      <div>
+        <div class="ey">Modalities</div>
+        <h2 class="sh">Curation Clusters</h2>
+      </div>
+      <a class="cl-link" href="#">View all categories <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="cgrid">
+      <div class="cc">
+        <span class="cc-ic ic-blue"><svg viewBox="0 0 24 24"><path d="M2 8c2.5-2 4.5-2 7 0s4.5 2 7 0M2 14c2.5-2 4.5-2 7 0s4.5 2 7 0M2 20c2.5-2 4.5-2 7 0s4.5 2 7 0"/></svg></span>
+        <h3>Sensory</h3>
+        <div class="cc-tags"><span class="tag tag-n">Age 0–3</span><span class="tag tag-g">$0</span></div>
+      </div>
+      <div class="cc">
+        <span class="cc-ic ic-purple"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="9.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+        <h3>Arts</h3>
+        <div class="cc-tags"><span class="tag tag-n">All ages</span><span class="tag tag-g">$0</span></div>
+      </div>
+      <div class="cc">
+        <span class="cc-ic ic-green"><svg viewBox="0 0 24 24"><path d="M12 3l8 16H4z"/><path d="M9 13l3-6 3 6"/></svg></span>
+        <h3>Outdoor</h3>
+        <div class="cc-tags"><span class="tag tag-b">Active</span><span class="tag tag-g">$0</span></div>
+      </div>
+      <div class="cc">
+        <span class="cc-ic ic-blue"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a1 1 0 001 1.5h12a1 1 0 001-1.5l-5-9V3"/></svg></span>
+        <h3>Science</h3>
+        <div class="cc-tags"><span class="tag tag-n">Age 4+</span><span class="tag tag-g">$5</span></div>
+      </div>
+      <div class="cc">
+        <span class="cc-ic ic-purple"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M8 6V4h8v2M3 11h18"/></svg></span>
+        <h3>Teens</h3>
+        <div class="cc-tags"><span class="tag tag-n">Age 13–25</span><span class="tag tag-g">Free</span></div>
+      </div>
+      <div class="cc">
+        <span class="cc-ic ic-teal"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M3 20v-1a6 6 0 0112 0v1M14 20v-1a5 5 0 017-4.6"/></svg></span>
+        <h3>Whole family</h3>
+        <div class="cc-tags"><span class="tag tag-n">Group</span><span class="tag tag-g">$0</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREMIUM VENUES -->
+<section id="spots">
+  <div class="ctr">
+    <h2 class="sh" style="text-align:center">Premium Zero-Cost Venues</h2>
+    <div class="vgrid">
+      <div class="vcard">
+        <div class="vmedia">
+          <image-slot id="v-citysquare" shape="rect" src="https://images.unsplash.com/photo-1519331379826-f10be5486c6f?auto=format&fit=crop&w=700&q=70" placeholder="City Square Mall"></image-slot>
+          <span class="vfree">FREE</span>
+        </div>
+        <div class="vbody">
+          <div class="vtop"><span class="vname">City Square Mall</span><span class="vregion">Central</span></div>
+          <p class="vdesc">Eco-themed outdoor playground with massive green spaces and net play for all ages.</p>
+          <button class="vbtn">View details</button>
+        </div>
+      </div>
+      <div class="vcard">
+        <div class="vmedia">
+          <image-slot id="v-westgate" shape="rect" src="https://images.unsplash.com/photo-1597393353415-b3730f3719fe?auto=format&fit=crop&w=700&q=70" placeholder="Westgate Wonderland"></image-slot>
+          <span class="vfree">FREE</span>
+        </div>
+        <div class="vbody">
+          <div class="vtop"><span class="vname">Westgate Wonderland</span><span class="vregion">West</span></div>
+          <p class="vdesc">Massive rooftop fantasy theme park for toddlers and kids — treehouses and water play.</p>
+          <button class="vbtn">View details</button>
+        </div>
+      </div>
+      <div class="vcard">
+        <div class="vmedia">
+          <image-slot id="v-punggol" shape="rect" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=70" placeholder="Punggol Waterway"></image-slot>
+          <span class="vfree">FREE</span>
+        </div>
+        <div class="vbody">
+          <div class="vtop"><span class="vname">Punggol Waterway</span><span class="vregion">North-East</span></div>
+          <p class="vdesc">Cycling tracks and splash pads with scenic river views and shaded picnic spots.</p>
+          <button class="vbtn">View details</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-sec">
+  <div class="ctr">
+    <div class="cta">
+      <h2 class="cta-h">Ready to level up your parenting?</h2>
+      <div class="cta-btns">
+        <button class="btn-pri">Start exploring for free</button>
+        <button class="btn-sec">See what's nearby</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="about">
+  <div class="ctr">
+    <div class="fgrid">
+      <div class="fbrand">
+        <div class="nlogo">
+          <span class="nmark"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21v-1a7 7 0 0114 0v1"/></svg></span>
+          BudgetBabies SG
+        </div>
+        <p>© 2024 BudgetBabies SG. Best fun for the kids — $0 also can.</p>
+      </div>
+      <div class="fcol">
+        <h4>Guide</h4>
+        <a href="#">Free activities</a>
+        <a href="#">Mall play spots</a>
+        <a href="#">Pricing</a>
+      </div>
+      <div class="fcol">
+        <h4>Age Groups</h4>
+        <a href="#">Age 0–2</a>
+        <a href="#">Age 3–5</a>
+      </div>
+      <div class="fcol">
+        <h4>Legal</h4>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="fbot">Built for Singapore families · Free forever</div>
+  </div>
+</footer>
+
+<script src="image-slot.js"></script>
+<script>
+  // carousel dots reflect scroll position
+  const rail = document.querySelector('.rail');
+  const dots = [...document.querySelectorAll('.dots i')];
+  if (rail && dots.length) {
+    rail.addEventListener('scroll', () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      const p = max > 0 ? rail.scrollLeft / max : 0;
+      const idx = Math.round(p * (dots.length - 1));
+      dots.forEach((d, i) => d.classList.toggle('on', i === idx));
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>

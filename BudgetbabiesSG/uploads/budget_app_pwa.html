@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BudgetBabies SG</title>
+<style>
+:root{
+  --bg:       #FFF8F2;
+  --bg2:      #FFF1E6;
+  --card:     #FFFFFF;
+  --elev:     #FFF8F2;
+  --border:   rgba(210,120,60,0.12);
+  --border2:  rgba(210,120,60,0.07);
+
+  --orange:   #F26522;
+  --orangeh:  #FF7A35;
+  --oranged:  #D4521A;
+  --coral:    #FF6B6B;
+  --coralh:   #FF8585;
+  --peach:    #FFAB76;
+  --cream:    #FFF3E8;
+  --creamd:   #FFDDBE;
+  --yellow:   #FFD166;
+  --green:    #2D9E6B;
+  --greenl:   #E8F7F0;
+  --teal:     #2BBFBF;
+  --teal-l:   #E5F9F9;
+  --purple:   #9B72CF;
+  --purple-l: #F2EBF9;
+
+  --ink:      #1A0F0A;
+  --ink2:     #3D2314;
+  --muted:    #9A7060;
+  --dim:      #C4A090;
+  --r:18px; --rsm:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;overflow-x:hidden;min-height:100vh}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;background:rgba(255,248,242,0.90);backdrop-filter:blur(18px);border-bottom:0.5px solid var(--border)}
+.nlogo{display:flex;align-items:center;gap:10px}
+.nmark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--orange),var(--coral));display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(242,101,34,0.25)}
+.nmark svg{width:20px;height:20px;fill:#fff}
+.nname{font-size:15px;font-weight:800;letter-spacing:-0.02em;color:var(--ink)}
+.ntag{font-size:10px;font-weight:700;letter-spacing:.04em;background:linear-gradient(135deg,var(--orange),var(--coral));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;border:0.5px solid rgba(242,101,34,.25);padding:2px 8px;border-radius:20px}
+.nlinks{display:flex;gap:2rem}
+.nlinks a{font-size:13px;color:var(--muted);text-decoration:none;transition:color .18s;font-weight:500}
+.nlinks a:hover{color:var(--ink)}
+.ncta{background:linear-gradient(135deg,var(--orange),var(--coral));color:#fff;font-size:13px;font-weight:700;padding:.48rem 1.2rem;border-radius:24px;border:none;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(242,101,34,0.28);letter-spacing:.01em}
+.ncta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(242,101,34,0.35)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 2rem 5rem;position:relative;overflow:hidden}
+.orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(70px);opacity:.55}
+.orb1{width:480px;height:480px;background:radial-gradient(circle,#FFD166,transparent 70%);top:-100px;right:-60px}
+.orb2{width:380px;height:380px;background:radial-gradient(circle,#FFAB76,transparent 70%);bottom:-60px;left:-80px}
+.orb3{width:260px;height:260px;background:radial-gradient(circle,#FF6B6B,transparent 70%);top:35%;right:8%}
+
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--orange);background:rgba(242,101,34,.08);border:0.5px solid rgba(242,101,34,.25);border-radius:20px;padding:.38rem 1rem;margin-bottom:2rem;position:relative;z-index:1}
+.bdot{width:6px;height:6px;border-radius:50%;background:var(--orange);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+h1{font-size:clamp(2.8rem,7vw,5.2rem);font-weight:800;line-height:1.05;letter-spacing:-0.04em;max-width:780px;margin:0 auto 1.5rem;position:relative;z-index:1;color:var(--ink)}
+h1 .g{background:linear-gradient(135deg,var(--orange),var(--coral));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-p{font-size:1.05rem;color:var(--muted);max-width:440px;margin:0 auto 2.5rem;line-height:1.75;position:relative;z-index:1}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.btn-pri{background:linear-gradient(135deg,var(--orange),var(--coral));color:#fff;font-size:14px;font-weight:700;padding:.78rem 1.9rem;border-radius:24px;border:none;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgba(242,101,34,0.3)}
+.btn-pri:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(242,101,34,0.38)}
+.btn-sec{background:#fff;color:var(--ink2);font-size:14px;font-weight:600;padding:.78rem 1.9rem;border-radius:24px;border:1.5px solid var(--border);cursor:pointer;transition:all .2s}
+.btn-sec:hover{border-color:rgba(242,101,34,.3);background:var(--cream)}
+.hero-note{font-size:12px;color:var(--dim);margin-top:1.1rem;position:relative;z-index:1}
+
+/* STATS */
+.stats{display:flex;justify-content:center;flex-wrap:wrap;background:var(--card);border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border)}
+.si{padding:1.5rem 3rem;text-align:center;border-right:0.5px solid var(--border)}
+.si:last-child{border-right:none}
+.sn{font-size:2rem;font-weight:800;letter-spacing:-0.04em;background:linear-gradient(135deg,var(--orange),var(--coral));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sl{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+
+/* SECTIONS */
+section{padding:5.5rem 2rem;position:relative}
+.ctr{max-width:1060px;margin:0 auto}
+.ey{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--orange);margin-bottom:.8rem}
+.sh{font-size:clamp(1.8rem,3.8vw,2.8rem);font-weight:800;line-height:1.12;letter-spacing:-0.03em;margin-bottom:.9rem;color:var(--ink)}
+.sh .g{background:linear-gradient(135deg,var(--orange),var(--coral));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sp{font-size:.95rem;color:var(--muted);line-height:1.75;max-width:480px}
+
+/* HOW IT WORKS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:0.5px solid var(--border);border-radius:var(--r);overflow:hidden;margin-top:3rem}
+.step{background:var(--card);padding:2rem 1.6rem;position:relative;transition:background .2s}
+.step:hover{background:var(--cream)}
+.step-top{height:2px;background:transparent;position:absolute;top:0;left:0;right:0;transition:background .2s}
+.step:hover .step-top{background:linear-gradient(90deg,var(--orange),var(--coral))}
+.snum{font-size:11px;font-weight:700;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.2rem}
+.sico{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;font-size:20px;border:1.5px solid var(--border)}
+.step h3{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:.4rem}
+.step p{font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* FEATURED MOCKUP */
+.fwrap{background:var(--bg2);border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.copy-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:1.75rem}
+.cpill{font-size:12px;font-weight:600;padding:.5rem 1rem;border-radius:8px}
+.cp-o{background:rgba(242,101,34,.08);color:var(--orange);border:0.5px solid rgba(242,101,34,.2)}
+.cp-c{background:rgba(255,107,107,.08);color:var(--coral);border:0.5px solid rgba(255,107,107,.2)}
+.cp-p{background:rgba(171,107,76,.08);color:var(--peach);border:0.5px solid rgba(255,171,118,.3)}
+
+.phone{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:1.5rem;position:relative;box-shadow:0 20px 60px rgba(210,100,50,.1)}
+.phone::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent,var(--orange),var(--coral),transparent);border-radius:24px 24px 0 0}
+.pbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
+.ptitle{font-size:13px;font-weight:700;color:var(--ink)}
+.pbadge{font-size:10px;background:rgba(242,101,34,.1);color:var(--orange);padding:3px 9px;border-radius:12px;font-weight:700}
+.chips{display:flex;gap:7px;margin-bottom:1.2rem;flex-wrap:wrap}
+.chp{font-size:11px;padding:5px 12px;border-radius:20px;border:0.5px solid var(--border);color:var(--muted);background:var(--bg);cursor:pointer;font-weight:500}
+.chp.on{background:linear-gradient(135deg,var(--orange),var(--coral));color:#fff;border-color:transparent;font-weight:700}
+.arow{display:flex;align-items:center;gap:12px;padding:.9rem 1rem;background:var(--bg);border-radius:12px;margin-bottom:8px;border:1px solid var(--border2);transition:all .2s}
+.arow:hover,.arow.hl{border-color:rgba(242,101,34,.25);background:rgba(255,230,210,.25)}
+.aico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;background:var(--cream);border:1px solid var(--border);flex-shrink:0}
+.abody{flex:1}
+.aname{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.ameta{font-size:11px;color:var(--muted)}
+.acost{font-size:13px;font-weight:800;background:linear-gradient(135deg,var(--orange),var(--coral));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.azone{font-size:10px;color:var(--dim);text-align:right;margin-top:2px}
+
+/* CATEGORIES */
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:3rem}
+.cc{border:1px solid var(--border);border-radius:var(--r);padding:1.7rem;background:var(--card);cursor:pointer;transition:all .22s;position:relative;overflow:hidden}
+.cc:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(210,100,50,.1);border-color:rgba(242,101,34,.25)}
+.ccico{font-size:26px;display:block;margin-bottom:1.1rem}
+.cc h3{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:.35rem}
+.cc p{font-size:12.5px;color:var(--muted);line-height:1.55;margin-bottom:1.1rem}
+.cc-foot{display:flex;justify-content:space-between;align-items:center}
+.cc-meta{font-size:11px;color:var(--dim);font-weight:500}
+.bge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px}
+.bg-o{background:rgba(242,101,34,.1);color:var(--orange)}
+.bg-c{background:rgba(255,107,107,.1);color:var(--coral)}
+.bg-g{background:rgba(45,158,107,.1);color:var(--green)}
+.bg-t{background:rgba(43,191,191,.1);color:var(--teal)}
+.bg-p{background:rgba(155,114,207,.1);color:var(--purple)}
+.bg-y{background:rgba(255,209,102,.2);color:#B8860B}
+
+/* FREE SPOTS */
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:2.5rem}
+.scard{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.4rem;transition:all .2s}
+.scard:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(210,100,50,.08);border-color:rgba(242,101,34,.2)}
+.stop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem}
+.sname{font-size:13.5px;font-weight:700;color:var(--ink)}
+.sfree{font-size:10px;font-weight:700;background:rgba(45,158,107,.12);color:var(--green);padding:2px 8px;border-radius:12px;border:0.5px solid rgba(45,158,107,.2)}
+.sadr{font-size:11px;color:var(--muted);margin-bottom:.5rem;font-weight:500}
+.sdesc{font-size:12px;color:var(--muted);line-height:1.55}
+.rtag{display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;border-radius:12px;margin-top:.65rem}
+
+/* CTA */
+.cta-wrap{background:linear-gradient(135deg,#FFF0E6,#FFE4D2);border-top:0.5px solid var(--border);text-align:center;padding:6rem 2rem;position:relative;overflow:hidden}
+.cta-blob{position:absolute;width:500px;height:300px;background:radial-gradient(ellipse,rgba(242,101,34,.12),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cta-ey{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--orange);margin-bottom:.85rem;position:relative;z-index:1}
+.cta-h{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800;letter-spacing:-0.035em;line-height:1.1;max-width:580px;margin:0 auto 1rem;position:relative;z-index:1;color:var(--ink)}
+.cta-h .g{background:linear-gradient(135deg,var(--orange),var(--coral));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cta-p{font-size:.95rem;color:var(--muted);line-height:1.7;margin-bottom:2rem;position:relative;z-index:1}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(255,248,242,.7);padding:3rem 2rem 1.75rem}
+.finner{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem}
+.fbrand p{font-size:13px;line-height:1.7;margin-top:.75rem;max-width:240px}
+.fnname{font-size:15px;font-weight:800;color:#FFF8F2;letter-spacing:-0.01em}
+.fcol h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,248,242,.35);margin-bottom:.9rem}
+.fcol a{display:block;font-size:13px;color:rgba(255,248,242,.55);text-decoration:none;margin-bottom:.5rem;transition:color .18s}
+.fcol a:hover{color:#FFF8F2}
+.fbot{max-width:1060px;margin:2rem auto 0;padding-top:1.5rem;border-top:0.5px solid rgba(255,248,242,.08);display:flex;justify-content:space-between}
+.fbot p{font-size:12px;color:rgba(255,248,242,.3)}
+
+@media(max-width:768px){
+  .nlinks{display:none}
+  .fgrid,.finner{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .cgrid,.sg{grid-template-columns:1fr 1fr}
+  .si{padding:1.1rem 1.5rem;border-right:none;border-bottom:0.5px solid var(--border)}
+}
+@media(max-width:480px){
+  .cgrid,.sg{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .finner{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nlogo">
+    <div class="nmark">
+      <svg viewBox="0 0 20 20"><path d="M10 2a5 5 0 100 10A5 5 0 0010 2zm0 12c-3.5 0-6.5 1.5-6.5 3v1h13v-1c0-1.5-3-3-6.5-3z"/></svg>
+    </div>
+    <span class="nname">BudgetBabies</span>
+    <span class="ntag">SG</span>
+  </div>
+  <div class="nlinks">
+    <a href="#how">How it works</a>
+    <a href="#categories">Categories</a>
+    <a href="#spots">Free spots</a>
+  </div>
+  <button class="ncta">Get started</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="hero-badge"><span class="bdot"></span> Singapore's first budget-first family app</div>
+  <h1>Find <span class="g">free &amp; fun</span><br>things for your family</h1>
+  <p class="hero-p">Filter by age, budget, and location. From zero-cost sensory play to free mall playgrounds — curated every week.</p>
+  <div class="hero-btns">
+    <button class="btn-pri">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      Explore near me
+    </button>
+    <button class="btn-sec">Browse all →</button>
+  </div>
+  <p class="hero-note">Free to use · No login needed to browse</p>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="si"><div class="sn">500+</div><div class="sl">Free activities</div></div>
+  <div class="si"><div class="sn">20+</div><div class="sl">Mall play spots</div></div>
+  <div class="si"><div class="sn">$0</div><div class="sl">App cost</div></div>
+  <div class="si"><div class="sn">0–25</div><div class="sl">Age range</div></div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="ctr">
+    <div class="ey">How it works</div>
+    <h2 class="sh">Three taps to your <span class="g">next adventure</span></h2>
+    <p class="sp">No blogs to scroll. Set your age and budget once — we surface everything that fits your day.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-top"></div>
+        <div class="snum">01</div>
+        <div class="sico" style="background:#FFF0E6">👤</div>
+        <h3>Set your profile</h3>
+        <p>Age and weekly budget. Done in 60 seconds, never ask again.</p>
+      </div>
+      <div class="step">
+        <div class="step-top"></div>
+        <div class="snum">02</div>
+        <div class="sico" style="background:#FFF0E6">🔍</div>
+        <h3>Filter &amp; discover</h3>
+        <p>Cost, location, interest, or time. See only what truly fits.</p>
+      </div>
+      <div class="step">
+        <div class="step-top"></div>
+        <div class="snum">03</div>
+        <div class="sico" style="background:#FFF0E6">📍</div>
+        <h3>Go &amp; enjoy</h3>
+        <p>Tap directions, get there. No booking, no fees, no catch.</p>
+      </div>
+      <div class="step">
+        <div class="step-top"></div>
+        <div class="snum">04</div>
+        <div class="sico" style="background:#FFF0E6">📸</div>
+        <h3>Log the memory</h3>
+        <p>One photo, one tap — builds a beautiful timeline of moments.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOCKUP -->
+<div class="fwrap">
+  <section>
+    <div class="ctr">
+      <div class="fgrid">
+        <div>
+          <div class="ey">App preview</div>
+          <h2 class="sh">Budget is the <span class="g">first filter</span></h2>
+          <p class="sp">Every activity shows its real-world cost upfront. Toggle Zero Spend mode for only $0 activities — no paywall, ever.</p>
+          <div class="copy-pills">
+            <span class="cpill cp-o">Zero spend mode</span>
+            <span class="cpill cp-c">Age-based feed</span>
+            <span class="cpill cp-p">Nearby filter</span>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="pbar">
+            <span class="ptitle">Today's picks 🌟</span>
+            <span class="pbadge">Near you</span>
+          </div>
+          <div class="chips">
+            <span class="chp on">All</span>
+            <span class="chp">Free ($0)</span>
+            <span class="chp">Under $5</span>
+            <span class="chp">Outdoor</span>
+          </div>
+          <div class="arow hl">
+            <div class="aico">🌿</div>
+            <div class="abody">
+              <div class="aname">Botanic Gardens stroll</div>
+              <div class="ameta">0–5 yrs · Outdoor · 1–2 hrs</div>
+            </div>
+            <div style="text-align:right">
+              <div class="acost">Free</div>
+              <div class="azone">Central</div>
+            </div>
+          </div>
+          <div class="arow">
+            <div class="aico">🎨</div>
+            <div class="abody">
+              <div class="aname">Finger painting at home</div>
+              <div class="ameta">1–4 yrs · Indoor · 30 min</div>
+            </div>
+            <div style="text-align:right">
+              <div class="acost">$0</div>
+              <div class="azone">At home</div>
+            </div>
+          </div>
+          <div class="arow">
+            <div class="aico">🏖️</div>
+            <div class="abody">
+              <div class="aname">East Coast Park beach</div>
+              <div class="ameta">All ages · Half day</div>
+            </div>
+            <div style="text-align:right">
+              <div class="acost">Free</div>
+              <div class="azone">East</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="ctr">
+    <div class="ey">Categories</div>
+    <h2 class="sh">Every age, <span class="g">every interest</span></h2>
+    <p class="sp">Browse by what your family loves — not by what costs the most.</p>
+    <div class="cgrid">
+      <div class="cc">
+        <span class="ccico">🍃</span>
+        <h3>Sensory &amp; baby play</h3>
+        <p>Water, sand, textures, tummy time. All from household items.</p>
+        <div class="cc-foot"><span class="cc-meta">Ages 0–3 · 80+ activities</span><span class="bge bg-g">Free</span></div>
+      </div>
+      <div class="cc">
+        <span class="ccico">🎨</span>
+        <h3>Arts &amp; crafts</h3>
+        <p>Painting, collage, clay. Creative and wonderfully cheap.</p>
+        <div class="cc-foot"><span class="cc-meta">Ages 3–12 · 65+ activities</span><span class="bge bg-o">Under $5</span></div>
+      </div>
+      <div class="cc">
+        <span class="ccico">🌳</span>
+        <h3>Outdoor adventures</h3>
+        <p>Parks, trails, beaches. More free spaces than you think.</p>
+        <div class="cc-foot"><span class="cc-meta">All ages · 120+ spots</span><span class="bge bg-g">Free</span></div>
+      </div>
+      <div class="cc">
+        <span class="ccico">🔬</span>
+        <h3>Science &amp; learning</h3>
+        <p>Home experiments, library clubs, free museum days.</p>
+        <div class="cc-foot"><span class="cc-meta">Ages 5–14 · 40+ activities</span><span class="bge bg-t">Free–$5</span></div>
+      </div>
+      <div class="cc">
+        <span class="ccico">📸</span>
+        <h3>Teens &amp; Gen Z</h3>
+        <p>Photo booths, pottery, trampolines, street food trails.</p>
+        <div class="cc-foot"><span class="cc-meta">Ages 15–25 · 55+ activities</span><span class="bge bg-p">Under $20</span></div>
+      </div>
+      <div class="cc">
+        <span class="ccico">👨‍👩‍👧</span>
+        <h3>Whole family</h3>
+        <p>Picnics, game nights, cycling. Everyone together.</p>
+        <div class="cc-foot"><span class="cc-meta">All ages · 90+ activities</span><span class="bge bg-c">Free–$10</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FREE SPOTS -->
+<section id="spots" style="background:var(--bg2);border-top:0.5px solid var(--border)">
+  <div class="ctr">
+    <div class="ey">Free play spots</div>
+    <h2 class="sh">Free spots <span class="g">across Singapore</span></h2>
+    <p class="sp">Sensory rooms, playgrounds, and free baby corners — mapped by MRT stop.</p>
+    <div class="sg">
+      <div class="scard">
+        <div class="stop"><span class="sname">City Square Mall</span><span class="sfree">FREE</span></div>
+        <div class="sadr">🚇 Farrer Park · B1 &amp; Level 1</div>
+        <div class="sdesc">Eco-themed playground + AIRZONE net play. Full baby facilities throughout.</div>
+        <span class="rtag bg-o">Central</span>
+      </div>
+      <div class="scard">
+        <div class="stop"><span class="sname">Westgate Wonderland</span><span class="sfree">FREE</span></div>
+        <div class="sadr">🚇 Jurong East · Level 4</div>
+        <div class="sdesc">SG's largest free thematic outdoor mall playground — treehouses, water play, climbing.</div>
+        <span class="rtag bg-t">West</span>
+      </div>
+      <div class="scard">
+        <div class="stop"><span class="sname">NEX Skygarden</span><span class="sfree">FREE</span></div>
+        <div class="sadr">🚇 Serangoon · Level 4</div>
+        <div class="sdesc">Pirate ship rooftop playground. Wet and dry play areas for all toddlers.</div>
+        <span class="rtag bg-y">North-East</span>
+      </div>
+      <div class="scard">
+        <div class="stop"><span class="sname">VivoCity Skypark</span><span class="sfree">FREE</span></div>
+        <div class="sadr">🚇 HarbourFront · Level 2</div>
+        <div class="sdesc">Rooftop water play + indoor soft play right next to the food court.</div>
+        <span class="rtag bg-g">South</span>
+      </div>
+      <div class="scard">
+        <div class="stop"><span class="sname">Causeway Point</span><span class="sfree">FREE</span></div>
+        <div class="sadr">🚇 Woodlands · Level 7</div>
+        <div class="sdesc">Dino-themed water playground. Spacious with shaded parent seating.</div>
+        <span class="rtag bg-p">North</span>
+      </div>
+      <div class="scard">
+        <div class="stop"><span class="sname">Changi Airport T2</span><span class="sfree">FREE · 24/7</span></div>
+        <div class="sadr">🚇 Changi Airport · Terminal 2</div>
+        <div class="sdesc">Bears Hideout — tunnels, slides, ladders. No tickets. Ages 2–8. Always open.</div>
+        <span class="rtag bg-c">East</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-wrap">
+  <div class="cta-blob"></div>
+  <p class="cta-ey">Free forever</p>
+  <h2 class="cta-h">Ready to explore Singapore<br><span class="g">for free?</span></h2>
+  <p class="cta-p">No account needed. Set age and budget once — discover always.</p>
+  <div class="cta-btns">
+    <button class="btn-pri">Start exploring →</button>
+    <button class="btn-sec">Learn more</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="finner">
+    <div class="fbrand">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:.5rem">
+        <div class="nmark"><svg viewBox="0 0 20 20" width="20" height="20" fill="#fff"><path d="M10 2a5 5 0 100 10A5 5 0 0010 2zm0 12c-3.5 0-6.5 1.5-6.5 3v1h13v-1c0-1.5-3-3-6.5-3z"/></svg></div>
+        <span class="fnname">BudgetBabies SG</span>
+      </div>
+      <p>Singapore's first budget-first family activity guide. Free to use, always.</p>
+    </div>
+    <div class="fcol">
+      <h4>Discover</h4>
+      <a href="#">Free activities</a>
+      <a href="#">Mall play spots</a>
+      <a href="#">Weekend planner</a>
+    </div>
+    <div class="fcol">
+      <h4>Ages</h4>
+      <a href="#">Babies 0–3</a>
+      <a href="#">Kids 4–10</a>
+      <a href="#">Teens 15–25</a>
+    </div>
+    <div class="fcol">
+      <h4>Company</h4>
+      <a href="#">About</a>
+      <a href="#">Investors</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="fbot">
+    <p>© 2025 BudgetBabies SG. Built for Singapore families.</p>
+    <p>Privacy · Terms</p>
+  </div>
+</footer>
+
+</body>
+</html>
